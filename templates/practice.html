@@ -1,0 +1,202 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Coding Practice</title>
+
+  <!-- CodeMirror CSS & JS (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .editor { height: 320px; border: 1px solid #ddd; }
+    .container { max-width: 1000px; margin: auto; }
+    .controls { display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+    .output { background:#111; color:#fff; padding:10px; min-height:120px; white-space:pre-wrap; }
+    .ok { color:green; font-weight:bold; }
+    .err { color:#ff8080; font-weight:bold; }
+    .panel { margin-bottom:12px; }
+    select, button, input { padding:8px; font-size:14px; }
+    textarea { width:100%; height:60px; padding:8px; }
+  </style>
+
+  <!-- Skulpt for running Python in browser -->
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+<div class="container">
+  <h2>Coding Practice — Python (browser mein run)</h2>
+
+  <div class="panel controls">
+    <label>
+      Problem:
+      <select id="problemSelect">
+        {% for p in problems %}
+          <option value="{{ p.id }}" data-starter='{{ p.starter_code|escapejs }}' data-desc='{{ p.description|escapejs }}' data-expected='{{ p.expected_output|escapejs }}'>
+            {{ p.id }}. {{ p.title }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <button id="loadBtn">Load Starter Code</button>
+    <button id="runBtn">Run</button>
+    <button id="checkBtn">Auto-check (compare output)</button>
+  </div>
+
+  <div class="panel">
+    <strong>Problem Description:</strong>
+    <div id="problemDesc" style="padding:6px; border:1px solid #ddd; margin-top:6px; min-height:48px"></div>
+  </div>
+
+  <div class="panel">
+    <strong>Input (stdin) — optional (for problems that read input)</strong>
+    <textarea id="stdin" placeholder="Type input here (e.g. 3 4)"></textarea>
+  </div>
+
+  <div class="panel">
+    <strong>Code Editor</strong>
+    <div id="editor" class="editor"></div>
+  </div>
+
+  <div class="panel">
+    <strong>Output</strong>
+    <div id="output" class="output">Program output will appear here...</div>
+  </div>
+
+  <div class="panel">
+    <small>Tip: Use the "Auto-check" button to compare the printed output with the example expected output defined for the selected problem.</small>
+  </div>
+</div>
+
+<script>
+  // Initialize CodeMirror
+  var editor = CodeMirror(document.getElementById('editor'), {
+    mode: 'python',
+    lineNumbers: true,
+    value: '# Click "Load Starter Code" to begin\n',
+    indentUnit: 4,
+    tabSize: 4
+  });
+
+  // Helpers to interact with Skulpt
+  function outf(text) {
+    var out = document.getElementById("output");
+    out.textContent += text;
+  }
+
+  function builtinRead(x) {
+    if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined)
+      throw "File not found: '" + x + "'";
+    return Sk.builtinFiles["files"][x];
+  }
+
+  // Run code using Skulpt
+  function runCode(userCode, inputText) {
+    // clear output
+    var out = document.getElementById("output");
+    out.textContent = "";
+    Sk.pre = "output";
+    Sk.configure({
+      output: outf,
+      read: builtinRead,
+      inputfun: function(prompt) {
+        // simple input() implementation using stdin lines
+        if (!runCode._lines) runCode._lines = (inputText || "").split(/\r?\n/);
+        return function() {
+          var line = runCode._lines.length ? runCode._lines.shift() : "";
+          return line;
+        }();
+      }(),
+      inputfunTakesPrompt: false
+    });
+    runCode._lines = (inputText || "").split(/\r?\n/);
+
+    var myPromise = Sk.misceval.asyncToPromise(function() {
+      return Sk.importMainWithBody("<stdin>", false, userCode, true);
+    });
+    myPromise.then(function(mod) {
+      // finished
+    }, function(err) {
+      out.textContent += '\nError:\\n' + err.toString();
+    });
+  }
+
+  // Load starter code when user clicks
+  document.getElementById('loadBtn').addEventListener('click', function(){
+    var sel = document.getElementById('problemSelect');
+    var starter = sel.options[sel.selectedIndex].dataset.starter;
+    var desc = sel.options[sel.selectedIndex].dataset.desc;
+    document.getElementById('problemDesc').textContent = desc;
+    editor.setValue(starter);
+    document.getElementById('output').textContent = 'Starter code loaded. Edit and press Run.';
+  });
+
+  // When select changes, update description
+  document.getElementById('problemSelect').addEventListener('change', function(){
+    var sel = document.getElementById('problemSelect');
+    var desc = sel.options[sel.selectedIndex].dataset.desc;
+    document.getElementById('problemDesc').textContent = desc;
+  });
+
+  // Run button
+  document.getElementById('runBtn').addEventListener('click', function(){
+    var code = editor.getValue();
+    var stdin = document.getElementById('stdin').value;
+    runCode(code, stdin);
+  });
+
+  // Auto-check button (simple compare to expected_output)
+  document.getElementById('checkBtn').addEventListener('click', function(){
+    var sel = document.getElementById('problemSelect');
+    var expected = sel.options[sel.selectedIndex].dataset.expected;
+    var code = editor.getValue();
+    var stdin = document.getElementById('stdin').value;
+    // Run and then compare after a short delay (Skulpt async)
+    document.getElementById('output').textContent = '';
+    runCode(code, stdin);
+
+    // Wait briefly for Skulpt to finish (Skulpt returns a promise but we didn't capture it here).
+    // To be robust, we use a small polling loop to detect completion (or a timeout).
+    var checks = 0;
+    var maxChecks = 50; // ~5 seconds
+    var lastOut = "";
+    var interval = setInterval(function(){
+      var outText = document.getElementById('output').textContent;
+      if (outText !== lastOut) {
+        lastOut = outText;
+        checks = 0; // reset timeout if output changed
+      } else {
+        checks++;
+      }
+      // If no change for a short while, decide finished
+      if (checks >= 6 || checks >= maxChecks) {
+        clearInterval(interval);
+        // normalize line endings for comparison
+        var got = outText.replace(/\r\n/g, '\n');
+        var exp = expected.replace(/\r\n/g, '\n');
+        if (got === exp) {
+          document.getElementById('output').textContent = outText + '\n\nResult: PASS ✔';
+          var el = document.createElement('div'); el.className='ok'; el.textContent = 'PASS';
+          document.getElementById('output').appendChild(document.createElement('div')).textContent = '';
+        } else {
+          document.getElementById('output').textContent = outText + '\n\nResult: FAIL ✖\n\nExpected Output:\n' + expected;
+        }
+      }
+    }, 250);
+  });
+
+  // load first problem on page load
+  window.addEventListener('load', function(){
+    var sel = document.getElementById('problemSelect');
+    document.getElementById('problemDesc').textContent = sel.options[sel.selectedIndex].dataset.desc;
+    // load starter automatically
+    document.getElementById('loadBtn').click();
+  });
+</script>
+</body>
+</html>

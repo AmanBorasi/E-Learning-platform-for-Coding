@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>📝 Programming & Coding Quiz (Easy Level)</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        {% for q in questions %}
+        <div class="card mb-3">
+            <div class="card-header">
+                Q{{ forloop.counter }}. {{ q.question }}
+            </div>
+            <div class="card-body">
+                <label><input type="radio" name="q_{{ q.id }}" value="{{ q.option1 }}"> {{ q.option1 }}</label><br>
+                <label><input type="radio" name="q_{{ q.id }}" value="{{ q.option2 }}"> {{ q.option2 }}</label><br>
+                <label><input type="radio" name="q_{{ q.id }}" value="{{ q.option3 }}"> {{ q.option3 }}</label><br>
+                <label><input type="radio" name="q_{{ q.id }}" value="{{ q.option4 }}"> {{ q.option4 }}</label>
+            </div>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-success">Submit Quiz</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+</head>
+<body>
+    <h1>📚 Available Courses</h1>
+    <ul>
+        {% for course in courses %}
+            <li>{{ course.title }} - {{ course.duration }} ({{ course.level }})</li>
+        {% empty %}
+            <li>No courses available. Add from admin panel.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

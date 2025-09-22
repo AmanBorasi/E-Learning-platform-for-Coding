@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Python Basics - E-Learning{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center py-5 bg-light">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Learn Python 🐍</h1>
+        <p class="lead">Python is a beginner-friendly, powerful programming language used in web development, AI, data science, and more.</p>
+        <a href="#quiz" class="btn btn-primary me-2">Take Quiz</a>
+    </div>
+</section>
+
+<!-- Introduction to Python -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="mb-4">What is Python?</h2>
+        <p><strong>Python</strong> is a high-level, interpreted programming language that focuses on readability and simplicity.  
+        It is widely used for <em>web development, data analysis, artificial intelligence, machine learning, and automation</em>.</p>
+    </div>
+</section>
+
+<!-- Python Basics -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="mb-4">Python Fundamentals</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Common Concepts</h5>
+                <ul>
+                    <li>Variables → <code>x = 10</code></li>
+                    <li>Data Types → int, float, str, list, dict</li>
+                    <li>Loops → <code>for</code>, <code>while</code></li>
+                    <li>Functions → <code>def my_function():</code></li>
+                    <li>Conditions → <code>if, elif, else</code></li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>Example</h5>
+                <pre class="bg-dark text-light p-3 rounded">
+# Python Example
+name = "Aman"
+age = 21
+
+def greet():
+    print("Hello,", name, "You are", age, "years old!")
+
+greet()
+                </pre>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quiz Section -->
+<section class="py-5" id="quiz">
+    <div class="container">
+        <h2 class="mb-4 text-center">Python Quiz 📝</h2>
+        <form id="quizFormPy" class="card shadow-sm p-4">
+
+            <!-- Q1 -->
+            <div class="mb-3">
+                <p><strong>Q1.</strong> Which keyword is used to define a function in Python?</p>
+                <label><input type="radio" name="q1" value="func"> func</label><br>
+                <label><input type="radio" name="q1" value="define"> define</label><br>
+                <label><input type="radio" name="q1" value="def"> def</label><br>
+                <label><input type="radio" name="q1" value="function"> function</label>
+            </div>
+
+            <!-- Q2 -->
+            <div class="mb-3">
+                <p><strong>Q2.</strong> Which data type is used to store a sequence of characters?</p>
+                <label><input type="radio" name="q2" value="int"> int</label><br>
+                <label><input type="radio" name="q2" value="str"> str</label><br>
+                <label><input type="radio" name="q2" value="list"> list</label><br>
+                <label><input type="radio" name="q2" value="dict"> dict</label>
+            </div>
+
+            <!-- Q3 -->
+            <div class="mb-3">
+                <p><strong>Q3.</strong> Which symbol is used for comments in Python?</p>
+                <label><input type="radio" name="q3" value="//">//</label><br>
+                <label><input type="radio" name="q3" value="#">#</label><br>
+                <label><input type="radio" name="q3" value="**">**</label><br>
+                <label><input type="radio" name="q3" value="<!--">--</label>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="checkPyQuiz()">Submit</button>
+            <p id="resultPy" class="mt-3 fw-bold"></p>
+        </form>
+    </div>
+</section>
+
+<script>
+function checkPyQuiz() {
+    let score = 0;
+    const answers = {
+        q1: "def",
+        q2: "str",
+        q3: "#"
+    };
+
+    for (let q in answers) {
+        const selected = document.querySelector(`#quizFormPy input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("resultPy");
+    result.textContent = `✅ You scored ${score}/3`;
+    result.style.color = score === 3 ? "green" : "red";
+}
+</script>
+{% endblock %}

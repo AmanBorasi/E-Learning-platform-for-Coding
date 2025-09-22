@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Complete Web Development Course{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <aside class="col-lg-3 d-none d-lg-block bg-light sidebar p-3">
+      <h5 class="mb-3">📑 Table of Contents</h5>
+      <nav id="toc" class="nav flex-column">
+        <a class="nav-link" href="#intro">Introduction</a>
+        <a class="nav-link" href="#html">HTML Basics</a>
+        <a class="nav-link" href="#css">CSS Styling</a>
+        <a class="nav-link" href="#javascript">JavaScript</a>
+        <a class="nav-link" href="#django">Django Backend</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#resources">Resources</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="col-lg-9 col-12 p-4">
+      
+      <!-- Header -->
+      <header class="mb-5 text-center">
+        <h1 class="display-5 fw-bold">🌐 Complete Web Development Course</h1>
+        <p class="lead text-muted">Learn full-stack development step by step with lessons, projects, quizzes, and resources.</p>
+      </header>
+
+      <!-- Introduction -->
+      <section id="intro" class="lesson">
+        <h2>🚀 Introduction</h2>
+        <p>Welcome to the ultimate Web Development course! This course will guide you from the very basics of HTML to advanced backend development with Django. You’ll build real-world projects, solve quizzes, and become confident in full-stack development.</p>
+      </section>
+
+      <!-- HTML Section -->
+      <section id="html" class="lesson">
+        <h2>📄 HTML Basics</h2>
+        <p>HTML (Hypertext Markup Language) is the foundation of the web. Everything you see on a webpage is structured using HTML.</p>
+        <pre class="code-sample">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+      </section>
+
+      <!-- CSS Section -->
+      <section id="css" class="lesson">
+        <h2>🎨 CSS Styling</h2>
+        <p>CSS (Cascading Style Sheets) makes your website beautiful with colors, layouts, and animations.</p>
+        <pre class="code-sample">
+h1 {
+  color: blue;
+  text-align: center;
+}
+        </pre>
+      </section>
+
+      <!-- JavaScript Section -->
+      <section id="javascript" class="lesson">
+        <h2>⚡ JavaScript</h2>
+        <p>JavaScript adds interactivity to your website. From popups to dynamic forms, everything is powered by JS.</p>
+        <pre class="code-sample">
+document.getElementById("btn").addEventListener("click", function() {
+  alert("Hello from JS!");
+});
+        </pre>
+      </section>
+
+      <!-- Django Section -->
+      <section id="django" class="lesson">
+        <h2>🛠️ Django (Backend)</h2>
+        <p>Django is a Python web framework for building secure and scalable applications.</p>
+        <pre class="code-sample">
+from django.shortcuts import render
+from .models import Course
+
+def course_list(request):
+    courses = Course.objects.all()
+    return render(request, "course_list.html", {"courses": courses})
+        </pre>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="lesson">
+        <h2>💻 Projects</h2>
+        <p>Apply your knowledge by building real-world projects:</p>
+        <ul>
+          <li>Portfolio Website</li>
+          <li>Blog Application (Django)</li>
+          <li>E-commerce Store</li>
+          <li>Chat Application (Realtime)</li>
+        </ul>
+      </section>
+
+      <!-- Resources Section -->
+      <section id="resources" class="lesson">
+        <h2>📚 Resources</h2>
+        <ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">MDN HTML Docs</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS Docs</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">MDN JavaScript Docs</a></li>
+          <li><a href="https://docs.djangoproject.com/en/stable/" target="_blank">Django Documentation</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+</div>
+{% endblock %}

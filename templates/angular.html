@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Angular Basics - E-Learning{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center py-5 bg-light">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Learn Angular ⚡</h1>
+        <p class="lead">Angular is a TypeScript-based front-end framework for building dynamic and scalable web applications.</p>
+        <a href="#quiz" class="btn btn-primary me-2">Take Quiz</a>
+    </div>
+</section>
+
+<!-- Introduction to Angular -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="mb-4">What is Angular?</h2>
+        <p><strong>Angular</strong> is a front-end framework maintained by Google.  
+        It is used for <em>building single-page applications (SPAs), dynamic web apps, and responsive UIs</em> with reusable components.</p>
+    </div>
+</section>
+
+<!-- Angular Basics -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="mb-4">Angular Fundamentals</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Common Concepts</h5>
+                <ul>
+                    <li>Components → <code>@Component</code></li>
+                    <li>Modules → <code>NgModule</code></li>
+                    <li>Services → <code>@Injectable</code></li>
+                    <li>Directives → <code>*ngIf, *ngFor</code></li>
+                    <li>Data Binding → <code>{{ property }}</code>, <code>(event)</code></li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>Example</h5>
+                <pre class="bg-dark text-light p-3 rounded">
+// Angular Component Example
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-hello',
+  template: '<h2>Hello {{name}}!</h2>'
+})
+export class HelloComponent {
+  name: string = 'Aman';
+}
+                </pre>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quiz Section -->
+<section class="py-5" id="quiz">
+    <div class="container">
+        <h2 class="mb-4 text-center">Angular Quiz 📝</h2>
+        <form id="quizFormAngular" class="card shadow-sm p-4">
+
+            <!-- Q1 -->
+            <div class="mb-3">
+                <p><strong>Q1.</strong> Which language is Angular primarily written in?</p>
+                <label><input type="radio" name="q1" value="javascript"> JavaScript</label><br>
+                <label><input type="radio" name="q1" value="typescript"> TypeScript</label><br>
+                <label><input type="radio" name="q1" value="python"> Python</label><br>
+                <label><input type="radio" name="q1" value="java"> Java</label>
+            </div>
+
+            <!-- Q2 -->
+            <div class="mb-3">
+                <p><strong>Q2.</strong> Angular uses which directive for looping over lists?</p>
+                <label><input type="radio" name="q2" value="*ngFor"> *ngFor</label><br>
+                <label><input type="radio" name="q2" value="*ngIf"> *ngIf</label><br>
+                <label><input type="radio" name="q2" value="*ngSwitch"> *ngSwitch</label><br>
+                <label><input type="radio" name="q2" value="*ngModel"> *ngModel</label>
+            </div>
+
+            <!-- Q3 -->
+            <div class="mb-3">
+                <p><strong>Q3.</strong> Which decorator is used to define a service in Angular?</p>
+                <label><input type="radio" name="q3" value="@Injectable"> @Injectable</label><br>
+                <label><input type="radio" name="q3" value="@Component"> @Component</label><br>
+                <label><input type="radio" name="q3" value="@NgModule"> @NgModule</label><br>
+                <label><input type="radio" name="q3" value="@Directive"> @Directive</label>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="checkAngularQuiz()">Submit</button>
+            <p id="resultAngular" class="mt-3 fw-bold"></p>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function checkAngularQuiz() {
+    let score = 0;
+    const answers = {
+        q1: "typescript",
+        q2: "*ngFor",
+        q3: "@Injectable"
+    };
+
+    for (let q in answers) {
+        const selected = document.querySelector(`#quizFormAngular input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("resultAngular");
+    result.textContent = `✅ You scored ${score}/3`;
+    result.style.color = score === 3 ? "green" : "red";
+}
+</script>
+{% endblock %}

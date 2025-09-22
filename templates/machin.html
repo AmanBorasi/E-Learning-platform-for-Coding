@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Complete Machine Learning Course{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <aside class="col-lg-3 d-none d-lg-block bg-light sidebar p-3">
+      <h5 class="mb-3">📑 Table of Contents</h5>
+      <nav id="toc" class="nav flex-column">
+        <a class="nav-link" href="#intro">Introduction</a>
+        <a class="nav-link" href="#python">Python for ML</a>
+        <a class="nav-link" href="#numpy">NumPy & Pandas</a>
+        <a class="nav-link" href="#ml-basics">ML Basics</a>
+        <a class="nav-link" href="#supervised">Supervised Learning</a>
+        <a class="nav-link" href="#unsupervised">Unsupervised Learning</a>
+        <a class="nav-link" href="#dl">Deep Learning</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#resources">Resources</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="col-lg-9 col-12 p-4">
+
+      <!-- Header -->
+      <header class="mb-5 text-center">
+        <h1 class="display-5 fw-bold">🤖 Complete Machine Learning Course</h1>
+        <p class="lead text-muted">Learn Python, ML algorithms, and build AI projects step by step.</p>
+      </header>
+
+      <!-- Introduction -->
+      <section id="intro" class="lesson">
+        <h2>🚀 Introduction</h2>
+        <p>Welcome to the Machine Learning course! Here you will learn how machines can learn from data and make predictions. From Python basics to deep learning, this course covers everything.</p>
+      </section>
+
+      <!-- Python Section -->
+      <section id="python" class="lesson">
+        <h2>🐍 Python for ML</h2>
+        <p>Before starting ML, you need strong Python skills.</p>
+        <pre class="code-sample">
+import math
+
+def sigmoid(x):
+    return 1 / (1 + math.exp(-x))
+
+print(sigmoid(5))
+        </pre>
+      </section>
+
+      <!-- NumPy & Pandas -->
+      <section id="numpy" class="lesson">
+        <h2>📊 NumPy & Pandas</h2>
+        <p>NumPy and Pandas are Python libraries used for data analysis and manipulation.</p>
+        <pre class="code-sample">
+import numpy as np
+import pandas as pd
+
+arr = np.array([1, 2, 3])
+df = pd.DataFrame({"Name": ["Aman", "Riya"], "Score": [90, 85]})
+print(df)
+        </pre>
+      </section>
+
+      <!-- ML Basics -->
+      <section id="ml-basics" class="lesson">
+        <h2>📘 ML Basics</h2>
+        <p>Machine Learning is about training models on data and making predictions.</p>
+        <ul>
+          <li>Data Collection</li>
+          <li>Data Cleaning</li>
+          <li>Feature Engineering</li>
+          <li>Model Training</li>
+          <li>Evaluation</li>
+        </ul>
+      </section>
+
+      <!-- Supervised Learning -->
+      <section id="supervised" class="lesson">
+        <h2>📈 Supervised Learning</h2>
+        <p>Supervised learning is when we train on labeled data.</p>
+        <pre class="code-sample">
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+X = np.array([[1], [2], [3], [4]])
+y = np.array([2, 4, 6, 8])
+
+model = LinearRegression()
+model.fit(X, y)
+
+print("Prediction for 5:", model.predict([[5]]))
+        </pre>
+      </section>
+
+      <!-- Unsupervised Learning -->
+      <section id="unsupervised" class="lesson">
+        <h2>🔍 Unsupervised Learning</h2>
+        <p>Unsupervised learning finds hidden patterns in data.</p>
+        <pre class="code-sample">
+from sklearn.cluster import KMeans
+import numpy as np
+
+X = np.array([[1,2], [1,4], [1,0], [10,2], [10,4], [10,0]])
+kmeans = KMeans(n_clusters=2)
+kmeans.fit(X)
+
+print("Cluster Centers:", kmeans.cluster_centers_)
+        </pre>
+      </section>
+
+      <!-- Deep Learning -->
+      <section id="dl" class="lesson">
+        <h2>🧠 Deep Learning</h2>
+        <p>Deep Learning uses neural networks to solve complex problems.</p>
+        <pre class="code-sample">
+import tensorflow as tf
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(16, activation='relu'),
+    tf.keras.layers.Dense(1)
+])
+
+model.compile(optimizer='adam', loss='mse')
+print("Neural Network Created ✅")
+        </pre>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="lesson">
+        <h2>💻 Projects</h2>
+        <ul>
+          <li>Spam Email Classifier</li>
+          <li>Movie Recommendation System</li>
+          <li>Handwritten Digit Recognition (MNIST)</li>
+          <li>Stock Price Prediction</li>
+        </ul>
+      </section>
+
+      <!-- Resources -->
+      <section id="resources" class="lesson">
+        <h2>📚 Resources</h2>
+        <ul>
+          <li><a href="https://numpy.org/" target="_blank">NumPy Docs</a></li>
+          <li><a href="https://pandas.pydata.org/docs/" target="_blank">Pandas Docs</a></li>
+          <li><a href="https://scikit-learn.org/stable/" target="_blank">Scikit-learn Docs</a></li>
+          <li><a href="https://www.tensorflow.org/" target="_blank">TensorFlow</a></li>
+          <li><a href="https://pytorch.org/" target="_blank">PyTorch</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Data Science Courses - E-Learning{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center py-5 bg-light">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Learn Data Science 📊</h1>
+        <p class="lead">Analyze data, visualize insights, and drive decisions.</p>
+        <a href="#" class="btn btn-primary me-2">Explore Courses</a>
+        <a href="/reg_student" class="btn btn-outline-primary">Join Now</a>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2>What you'll learn</h2>
+        <ul>
+            <li>Python for Data Analysis</li>
+            <li>Data Visualization with Matplotlib & Seaborn</li>
+            <li>Statistics & Probability</li>
+            <li>Data-Driven Decision Making</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}
